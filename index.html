@@ -110,6 +110,14 @@
   ]
 }
 </script>
+  <script>
+    // Shown live in the portfolio (nishitjayne-portfolio.vercel.app/websites), this page scrolls along with the ride there.
+    if (parent !== window) {
+      document.documentElement.style.scrollbarWidth = 'none'
+      addEventListener('message', ({ source, data }) => { if (source === parent && typeof data?.ride === 'number') { const page = document.documentElement; page.scrollTo({ top: data.ride * (page.scrollHeight - innerHeight), behavior: 'instant' }) } })
+      addEventListener('load', () => parent.postMessage('ride', '*'))
+    }
+  </script>
 </head>
 <body>
 

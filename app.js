@@ -162,7 +162,7 @@ function finishIntro() {
 
 function runIntro() {
   const intro = $('intro');
-  if (!intro || reduceMotion || (store.get('sg-intro') && !/[?&]intro\b/.test(location.search))) { intro?.remove(); return finishIntro(); }
+  if (!intro || reduceMotion || parent !== window || (store.get('sg-intro') && !/[?&]intro\b/.test(location.search))) { intro?.remove(); return finishIntro(); }
   lenis?.stop();
   $('intro-skip').addEventListener('click', finishIntro);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finishIntro(); });
