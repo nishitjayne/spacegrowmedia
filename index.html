@@ -116,6 +116,9 @@
       document.documentElement.style.scrollbarWidth = 'none'
       addEventListener('message', ({ source, data }) => { if (source === parent && typeof data?.ride === 'number') { const page = document.documentElement; page.scrollTo({ top: data.ride * (page.scrollHeight - innerHeight), behavior: 'instant' }) } })
       addEventListener('load', () => parent.postMessage('ride', '*'))
+      // Lenis swallows the wheel, so nobody could scroll out at the end: a pull that starts there goes to the ride instead.
+      let last = 0, out = false
+      addEventListener('wheel', (e) => { const page = document.documentElement; if (e.timeStamp - last > 500) out = e.deltaY > 0 && !e.ctrlKey && page.scrollHeight - innerHeight - scrollY < 2 && !page.classList.contains('lenis-stopped'); last = e.timeStamp; if (out) e.stopImmediatePropagation() }, { capture: true, passive: true })
     }
   </script>
 </head>
